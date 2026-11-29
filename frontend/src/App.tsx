@@ -1,20 +1,31 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
-import Conversations from './pages/Conversations';
-import MemorySearch from './pages/MemorySearch';
-import Overview from './pages/Overview';
+import ConversationView from './pages/ConversationView';
+import Home from './pages/Home';
+import Library from './pages/Library';
 import Settings from './pages/Settings';
-import Sources from './pages/Sources';
+
+// Old URLs from the first version keep working.
+function SearchRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/${search}`} replace />;
+}
+function LegacyConversation() {
+  const { id } = useParams();
+  return <Navigate to={id ? `/library/${id}` : '/library'} replace />;
+}
 
 export default function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route index element={<Overview />} />
-        <Route path="search" element={<MemorySearch />} />
-        <Route path="conversations/:id?" element={<Conversations />} />
-        <Route path="sources" element={<Sources />} />
+        <Route index element={<Home />} />
+        <Route path="library" element={<Library />} />
+        <Route path="library/:id" element={<ConversationView />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="search" element={<SearchRedirect />} />
+        <Route path="conversations/:id?" element={<LegacyConversation />} />
+        <Route path="sources" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

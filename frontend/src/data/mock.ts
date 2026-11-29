@@ -171,3 +171,29 @@ export const SUGGESTED_QUERIES = [
   'chunking strategy for chat history',
   'MCP tool design',
 ];
+
+// Older, lightweight conversations so the "over time" chart and Library look lived-in in mock mode.
+const TOPICS = [
+  'Refactoring the import pipeline', 'Debugging a flaky Postgres test', 'Naming things in the API',
+  'Plan for the weekend hike', 'Summarising a research paper', 'Regex for parsing export dates',
+  'Choosing a charting library', 'Draft of a cover letter', 'Understanding async in Python',
+  'Meal prep ideas for the week', 'Reviewing a pull request', 'Learning about vector databases',
+];
+const SRC = ['chatgpt', 'claude', 'gemini'] as const;
+
+export const MOCK_HISTORY: Conversation[] = Array.from({ length: 36 }, (_, i) => {
+  const hoursAgo = 24 * 14 + i * 24 * 6 + (i % 5) * 7;
+  const title = `${TOPICS[i % TOPICS.length]}`;
+  return {
+    id: `h${i}`,
+    title,
+    source: SRC[(i * 7 + 1) % 3],
+    createdAt: ago(hoursAgo),
+    messageCount: 4 + ((i * 5) % 20),
+    tags: [],
+    summary: 'A short exchange from your history.',
+    messages: msgs(`h${i}`, hoursAgo, [[`Can you help me with: ${title.toLowerCase()}?`, 'Of course. Here is a first pass you can build on.']]),
+  };
+});
+
+export const MOCK_ALL: Conversation[] = [...MOCK_CONVERSATIONS, ...MOCK_HISTORY];

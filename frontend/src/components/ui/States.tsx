@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 
-export function LoadingRows({ rows = 5 }: { rows?: number }) {
+export function LoadingRows({ rows = 4 }: { rows?: number }) {
   return (
     <div className="skel-rows" role="status" aria-label="Loading">
       {Array.from({ length: rows }, (_, i) => <div key={i} className="skeleton" />)}
@@ -9,11 +9,12 @@ export function LoadingRows({ rows = 5 }: { rows?: number }) {
   );
 }
 
-export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
+export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="state">
       <b>{title}</b>
       {children && <p>{children}</p>}
+      {action}
     </div>
   );
 }

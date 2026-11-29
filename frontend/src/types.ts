@@ -1,4 +1,6 @@
-export type SourceId = 'chatgpt' | 'claude' | 'gemini';
+export type SourceId = 'chatgpt' | 'claude' | 'gemini' | 'manual';
+/** Sources that have an importer and a card in the UI ('manual' conversations are created by hand). */
+export type PlatformId = Exclude<SourceId, 'manual'>;
 
 export interface Message {
   id: string;
@@ -21,7 +23,7 @@ export interface Conversation {
 export type SourceStatus = 'imported' | 'importing' | 'not_connected' | 'error';
 
 export interface SourceInfo {
-  id: SourceId;
+  id: PlatformId;
   status: SourceStatus;
   conversations: number;
   messages: number;
@@ -51,7 +53,7 @@ export interface ActivityItem {
 export interface OverviewData {
   stats: { conversations: number; messages: number; sourcesConnected: number; sourcesTotal: number; memories: number };
   recent: Conversation[];
-  distribution: { source: SourceId; count: number }[];
+  distribution: { source: PlatformId; count: number }[];
   activity: ActivityItem[];
 }
 
