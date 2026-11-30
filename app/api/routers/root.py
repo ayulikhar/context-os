@@ -5,11 +5,11 @@ router = APIRouter(tags=["root"])
 
 @router.get("/")
 def root(request: Request) -> dict[str, str]:
-    """Welcome endpoint, kept from the original app. If your old `/` returned different text or keys,
-    paste them here (this is the only place the root route is defined)."""
+    """Welcome endpoint, kept from the original app (message and status unchanged)."""
     return {
-        "name": "ContextOS API",
         "message": "Welcome to ContextOS",
+        "status": "running",
+        "name": "ContextOS API",
         "version": request.app.version,
         "docs": "/docs",
         "health": "/health",

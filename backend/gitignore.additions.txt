@@ -1,5 +1,0 @@
-# Append these lines to your existing .gitignore (do not replace it)
-.env
-*.sqlite3
-__pycache__/
-.pytest_cache/

@@ -1,8 +1,0 @@
-# If your existing app/main.py has nothing worth keeping, replace its contents with these two lines.
-# If it does have routes you want to keep, instead add to your existing `app`:
-#     from app.api.router import api_router
-#     app.include_router(api_router)
-# and copy the CORS block from app/factory.py. Do not run both create_app() and your old app object.
-from app.factory import create_app
-
-app = create_app()

@@ -1,0 +1,28 @@
+# Development database: PostgreSQL 16 with the pgvector extension.
+# Start:   docker compose up -d db
+# Stop:    docker compose stop db        (data is kept in the named volume)
+# Reset:   docker compose down -v        (DELETES the data)
+# It listens on 127.0.0.1:5433 so it does not clash with a native PostgreSQL on 5432.
+name: contextos
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: contextos-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-contextos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-contextos}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - contextos-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  contextos-pgdata:
