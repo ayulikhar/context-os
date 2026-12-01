@@ -8,4 +8,19 @@ frontend/dist/
 # IDE
 .vscode/
 .idea/
-"@ | Add-Content .gitignore
+"@ | Add-Content .gitignore# Secrets and local state
+.env
+.env.local
+*.sqlite3
+*.db
+data/raw/
+# Python
+.venv/
+.venv-*/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Frontend
+dist/
+# Misc
+*.bak
