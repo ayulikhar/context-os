@@ -2,11 +2,11 @@
 handlers share a method and path."""
 from fastapi import APIRouter
 
-from app.api.routers import conversations, health, imports, overview, root, search, sources
+from app.api.routers import conversations, health, imports, me, overview, root, search, sources, tokens
 
 ROUTERS = (
     root.router, health.router, overview.router, conversations.router,
-    sources.router, search.router, imports.router,
+    sources.router, search.router, imports.router, me.router, tokens.router,
 )
 
 api_router = APIRouter()

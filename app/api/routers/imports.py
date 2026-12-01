@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
-from app.api.deps import app_settings
+from app.api.deps import WriteAccess, app_settings
 from app.api.schemas import ImportNotImplementedOut
 from app.config import Settings
 from app.domain import PlatformSource
@@ -17,7 +17,9 @@ router = APIRouter(tags=["import"])
     responses={400: {"description": "Empty or malformed file"}, 413: {"description": "File too large"},
                415: {"description": "Unsupported file type"}},
 )
-async def import_source(source: PlatformSource, file: UploadFile = File(...), settings: Settings = Depends(app_settings)):
+async def import_source(
+    source: PlatformSource, p: WriteAccess, file: UploadFile = File(...), settings: Settings = Depends(app_settings)
+):
     """PLACEHOLDER (Phase 1). Validates the source and the uploaded `file` (extension, size,
     content signature) and then answers **501 Not Implemented**. No conversation is created and the
     upload is not stored. ChatGPT, Claude and Gemini importers arrive in Phase 2."""

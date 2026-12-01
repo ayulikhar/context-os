@@ -23,6 +23,10 @@ EXPECTED_ROUTES = {
     ("GET", "/sources"),
     ("GET", "/search"),
     ("POST", "/import/{}"),
+    ("GET", "/me"),
+    ("GET", "/tokens"),
+    ("POST", "/tokens"),
+    ("DELETE", "/tokens/{}"),
 }
 
 

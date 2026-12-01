@@ -5,6 +5,8 @@ from pathlib import Path
 from pydantic import Field, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.domain import AuthMode
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -16,6 +18,9 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     max_upload_mb: int = Field(100, ge=1, le=2048)
     sql_echo: bool = False
+    # 'local': requests without credentials run as the built-in local user (single-user development).
+    # 'token': every request needs a valid API token. Use this for anything reachable from a network.
+    auth_mode: AuthMode = "local"
 
     @field_validator("database_url")
     @classmethod

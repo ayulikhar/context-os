@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from app.api.schemas import SourceOut
 from app.db.models import Conversation, Message
 from app.domain import PLATFORM_SOURCES
+from app.security.principal import Principal
 
 # Static guidance shown on the Sources page. Verify against each vendor's current export UI.
 HINTS = {
@@ -13,20 +14,24 @@ HINTS = {
 }
 
 
-def get_source_stats(db: Session) -> list[SourceOut]:
+def get_source_stats(db: Session, p: Principal) -> list[SourceOut]:
     convs = {
         r[0]: (r[1], r[2])
         for r in db.execute(
-            select(Conversation.source, func.count(Conversation.id), func.max(Conversation.imported_at)).group_by(
-                Conversation.source
-            )
+            select(Conversation.source, func.count(Conversation.id), func.max(Conversation.imported_at))
+            .where(Conversation.workspace_id == p.workspace_id)
+            .group_by(Conversation.source)
         )
     }
     msgs = {
         r[0]: r[1]
         for r in db.execute(
             select(Conversation.source, func.count(Message.id))
-            .join(Message, Message.conversation_id == Conversation.id)
+            .join(
+                Message,
+                (Message.conversation_id == Conversation.id) & (Message.workspace_id == Conversation.workspace_id),
+            )
+            .where(Conversation.workspace_id == p.workspace_id)
             .group_by(Conversation.source)
         )
     }

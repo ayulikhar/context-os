@@ -18,6 +18,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """The one application factory. `app.main` calls it; tests may pass their own Settings."""
     settings = settings or get_settings()
     engine = build_engine(settings)
+    if settings.auth_mode == "local":
+        log.warning("AUTH_MODE=local: requests without credentials run as the local user. Do not expose this server to a network.")
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -33,7 +35,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
         allow_headers=["*"],
         expose_headers=["X-Total-Count"],
     )

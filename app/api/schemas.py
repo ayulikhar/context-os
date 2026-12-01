@@ -141,3 +141,38 @@ class ImportNotImplementedOut(CamelModel):
     filename: str
     bytes_received: int
     imported: int = 0
+
+
+# ---------- identity and tokens ----------
+class MeOut(CamelModel):
+    user_id: uuid.UUID
+    workspace_id: uuid.UUID
+    actor: Literal["user", "token"]
+    scopes: list[str]
+    auth_mode: Literal["local", "token"]
+
+
+class TokenCreate(CamelInput):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    scopes: list[Literal["memory:read", "memory:write"]] = Field(default_factory=lambda: ["memory:read"], min_length=1)
+    expires_in_days: int | None = Field(default=None, ge=1, le=3650)
+
+    @field_validator("scopes")
+    @classmethod
+    def _dedupe_scopes(cls, v: list[str]) -> list[str]:
+        return list(dict.fromkeys(v))
+
+
+class TokenOut(CamelModel):
+    id: uuid.UUID
+    name: str
+    prefix: str
+    scopes: list[str]
+    created_at: datetime
+    last_used_at: datetime | None
+    expires_at: datetime | None
+    revoked_at: datetime | None
+
+
+class TokenCreatedOut(TokenOut):
+    token: str  # the only time the plaintext is ever returned

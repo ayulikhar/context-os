@@ -2,7 +2,7 @@
 
 This is NOT semantic search. It is isolated behind `lexical_search` so that an embedding /
 pgvector retriever can replace or be merged with it later without touching the router.
-Cost note: `lower(content) LIKE '%term%'` scans the messages table; fine for a personal
+Cost note: `lower(content) LIKE '%term%'` scans the caller's messages; fine for a personal
 corpus, replace with PostgreSQL full-text search or pg_trgm if it becomes slow.
 """
 import operator
@@ -15,6 +15,7 @@ from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.db.models import Conversation, Message
+from app.security.principal import Principal
 from app.services.text import make_snippet, tokenize
 
 CANDIDATE_MULTIPLIER = 10
@@ -32,7 +33,7 @@ class SearchHit:
     message_index: int  # 1-based
 
 
-def lexical_search(db: Session, query: str, *, limit: int = 20) -> list[SearchHit]:
+def lexical_search(db: Session, p: Principal, query: str, *, limit: int = 20) -> list[SearchHit]:
     terms = tokenize(query)
     if not terms:
         return []
@@ -45,8 +46,11 @@ def lexical_search(db: Session, query: str, *, limit: int = 20) -> list[SearchHi
             Message.id, Message.conversation_id, Message.position, Message.content, Message.timestamp,
             Conversation.title, Conversation.source, hits,
         )
-        .join(Conversation, Conversation.id == Message.conversation_id)
-        .where(or_(*matches))
+        .join(
+            Conversation,
+            (Conversation.id == Message.conversation_id) & (Conversation.workspace_id == Message.workspace_id),
+        )
+        .where(Message.workspace_id == p.workspace_id, or_(*matches))
         .order_by(hits.desc(), Message.timestamp.desc(), Message.id)
         .limit(limit * CANDIDATE_MULTIPLIER)
     ).all()
