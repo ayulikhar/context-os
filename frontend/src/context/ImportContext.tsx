@@ -7,6 +7,7 @@ interface ImportCtx {
   preset?: PlatformId;
   /** Increments after a successful import so pages can refetch. */
   version: number;
+  jobs: Partial<Record<PlatformId, 'importing' | 'done' | 'error'>>;
   open: (source?: PlatformId) => void;
   close: () => void;
   start: (source: PlatformId, file: File) => Promise<string>;
@@ -18,16 +19,24 @@ export function ImportProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false);
   const [preset, setPreset] = useState<PlatformId>();
   const [version, setVersion] = useState(0);
+  const [jobs, setJobs] = useState<Partial<Record<PlatformId, 'importing' | 'done' | 'error'>>>({});
 
   const open = useCallback((s?: PlatformId) => { setPreset(s); setOpen(true); }, []);
   const close = useCallback(() => setOpen(false), []);
   const start = useCallback(async (source: PlatformId, file: File) => {
-    const res = await api.importSource(source, file);
-    setVersion((v) => v + 1);
-    return res.message;
+    setJobs((current) => ({ ...current, [source]: 'importing' }));
+    try {
+      const res = await api.importSource(source, file);
+      setVersion((v) => v + 1);
+      setJobs((current) => ({ ...current, [source]: 'done' }));
+      return res.message;
+    } catch (error) {
+      setJobs((current) => ({ ...current, [source]: 'error' }));
+      throw error;
+    }
   }, []);
 
-  const value = useMemo(() => ({ isOpen, preset, version, open, close, start }), [isOpen, preset, version, open, close, start]);
+  const value = useMemo(() => ({ isOpen, preset, version, jobs, open, close, start }), [isOpen, preset, version, jobs, open, close, start]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
