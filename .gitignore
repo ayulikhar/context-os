@@ -1,26 +1,30 @@
-@"
-
-# Node.js
-node_modules/
-frontend/node_modules/
-frontend/dist/
-
-# IDE
-.vscode/
-.idea/
-"@ | Add-Content .gitignore# Secrets and local state
+# Secrets and local state
 .env
-.env.local
+.env.*
+!.env.example
+!.env.*.example
 *.sqlite3
 *.db
 data/raw/
+
 # Python
 .venv/
 .venv-*/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
-# Frontend
+.mypy_cache/
+.ruff_cache/
+
+# Node.js / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
 dist/
+
+# IDE
+.vscode/
+.idea/
+
 # Misc
 *.bak
