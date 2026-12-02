@@ -8,12 +8,13 @@ import { fmtDate } from '../lib/format';
 import { SOURCE_IDS, SOURCE_META } from '../lib/sources';
 import { api } from '../services/api';
 import type { Conversation, SourceId } from '../types';
+import type { ConversationPage } from '../services/api';
 
 export default function Conversations() {
   const { id } = useParams();
   const [query, setQuery] = useState('');
   const [source, setSource] = useState<SourceId | 'all'>('all');
-  const list = useAsync(() => api.listConversations(), []);
+  const list = useAsync<ConversationPage>(() => api.listConversations(), []);
 
   const conversations = list.data?.items ?? [];
   const total = list.data?.total ?? 0;
