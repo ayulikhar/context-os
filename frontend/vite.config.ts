@@ -2,7 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // In dev, /api/* is proxied to the FastAPI backend (default uvicorn port).
+// VITE_BASE is set by the Pages workflow (for example /context-os/). Locally it is '/'.
 export default defineConfig({
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   server: {
     port: 5173,

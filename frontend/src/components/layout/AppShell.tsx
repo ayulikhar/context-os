@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { ImportProvider } from '../../context/ImportContext';
 import { ImportWizard } from '../ImportWizard';
+import { DemoBanner } from '../DemoBanner';
 import { TopNav } from './TopNav';
 
 export function AppShell() {
@@ -8,6 +9,7 @@ export function AppShell() {
   return (
     <ImportProvider>
       <TopNav />
+      <DemoBanner />
       <main key={pathname} className="main"><Outlet /></main>
       <ImportWizard />
     </ImportProvider>
