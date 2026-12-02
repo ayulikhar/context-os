@@ -10,9 +10,13 @@ export default function Settings() {
   const [replayed, setReplayed] = useState(false);
 
   const test = async () => {
+    if (USE_MOCK) return;
     setTesting(true);
-    setHealth(await api.pingBackend());
-    setTesting(false);
+    try {
+      setHealth(await api.pingBackend());
+    } finally {
+      setTesting(false);
+    }
   };
   const color = health?.status === 'ok' ? 'var(--ok)' : health?.status === 'error' ? 'var(--err)' : 'var(--warn)';
 
@@ -25,16 +29,25 @@ export default function Settings() {
         <dl className="facts">
           <dt>Data</dt>
           <dd><span className="pill"><span className="dot" style={{ '--c': USE_MOCK ? 'var(--warn)' : 'var(--ok)' } as CSSProperties} />{USE_MOCK ? 'Sample data' : 'Your backend'}</span></dd>
-          <dt>API address</dt>
-          <dd className="mono">{API_BASE}</dd>
-          <dt>Connection</dt>
-          <dd>
-            {health && <span className="pill"><span className="dot" style={{ '--c': color } as CSSProperties} />{health.status === 'ok' ? 'Reachable' : 'Unreachable'}</span>}{' '}
-            <button className="btn btn-sm" onClick={test} disabled={testing}>{testing ? 'Testing…' : 'Test connection'}</button>
-            {health && <p className="note">{health.detail}</p>}
-          </dd>
+          {USE_MOCK ? (
+            <>
+              <dt>Connection</dt>
+              <dd><span className="note">Backend connection is disabled in this public demo. Your activity stays in this browser session and sample data is not shared with a personal account.</span></dd>
+            </>
+          ) : (
+            <>
+              <dt>API address</dt>
+              <dd className="mono">{API_BASE}</dd>
+              <dt>Connection</dt>
+              <dd>
+                {health && <span className="pill"><span className="dot" style={{ '--c': color } as CSSProperties} />{health.status === 'ok' ? 'Reachable' : 'Unreachable'}</span>}{' '}
+                <button className="btn btn-sm" onClick={test} disabled={testing}>{testing ? 'Testing…' : 'Test connection'}</button>
+                {health && <p className="note">{health.detail}</p>}
+              </dd>
+            </>
+          )}
         </dl>
-        <p className="note">Set VITE_USE_MOCK=false in frontend/.env.local to use your backend.</p>
+        {!USE_MOCK && <p className="note">Set VITE_USE_MOCK=false in frontend/.env.local to use your backend.</p>}
       </section>
 
       <section className="card rise" style={{ '--i': 2 } as CSSProperties}>
