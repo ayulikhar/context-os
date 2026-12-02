@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useImport } from '../context/ImportContext';
 import { SOURCE_IDS, SOURCE_META } from '../lib/sources';
 import { USE_MOCK } from '../services/api';
-import type { SourceId } from '../types';
+import type { PlatformId } from '../types';
 
 export function ImportDialog() {
   const { isOpen } = useImport();
@@ -12,7 +12,7 @@ export function ImportDialog() {
 
 function Dialog() {
   const { preset, close, start } = useImport();
-  const [source, setSource] = useState<SourceId>(preset ?? 'chatgpt');
+  const [source, setSource] = useState<PlatformId>(preset ?? 'chatgpt');
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
