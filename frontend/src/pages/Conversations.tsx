@@ -15,14 +15,17 @@ export default function Conversations() {
   const [source, setSource] = useState<SourceId | 'all'>('all');
   const list = useAsync(() => api.listConversations(), []);
 
+  const conversations = list.data?.items ?? [];
+  const total = list.data?.total ?? 0;
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return (list.data ?? []).filter(
+    return conversations.filter(
       (c) =>
         (source === 'all' || c.source === source) &&
         (!q || `${c.title} ${c.summary} ${c.tags.join(' ')}`.toLowerCase().includes(q)),
     );
-  }, [list.data, query, source]);
+  }, [conversations, query, source]);
 
   return (
     <div className={`split ${id ? 'has-detail' : ''}`}>
@@ -58,7 +61,7 @@ export default function Conversations() {
           </ul>
         </div>
         {list.data && <div className="toolbar note" style={{ borderTop: '1px solid var(--border)', borderBottom: 0 }}>
-          {filtered.length} of {list.data.length} loaded (mock sample)
+          {filtered.length} of {total} conversations
         </div>}
       </section>
 
