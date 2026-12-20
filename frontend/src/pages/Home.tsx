@@ -132,6 +132,15 @@ function Dashboard({ o, searched, dismissed, onDismiss, onImport }: DashboardPro
 
   return (
     <>
+      <section className="dashboard-intro rise">
+        <div>
+          <p className="eyebrow">THE COLLECTION</p>
+          <h2>Your knowledge, <em>in context.</em></h2>
+          <p className="dashboard-caption">A living index of the ideas, conversations and details worth keeping.</p>
+        </div>
+        <span className="archive-mark" aria-hidden="true">C<span>·</span>OS</span>
+      </section>
+
       {!dismissed && (
         <GettingStarted
           sourcesConnected={o.stats.sourcesConnected}
@@ -150,13 +159,13 @@ function Dashboard({ o, searched, dismissed, onDismiss, onImport }: DashboardPro
 
       <div className="grid-2">
         <section className="card rise" style={{ '--i': 1 } as CSSProperties} aria-label="Over time">
-          <h2>Over time</h2>
+          <div className="chart-heading"><div><p className="eyebrow">ACTIVITY</p><h2>Collected over time</h2></div><span className="chart-note">MONTHLY</span></div>
           {history.loading && !history.data ? <LoadingRows rows={3} /> : <MonthlyBars months={months} />}
           <p className="note">Conversations per month{capped ? ' (latest 200 shown)' : ''}</p>
         </section>
 
         <section className="card rise" style={{ '--i': 2 } as CSSProperties} aria-label="Where it is from">
-          <h2>Where it’s from</h2>
+          <div className="chart-heading"><div><p className="eyebrow">PROVENANCE</p><h2>Sources of knowledge</h2></div></div>
           <Donut
             caption="total"
             slices={o.distribution.map((d) => ({ key: d.source, label: SOURCE_META[d.source].name, value: d.count, color: SOURCE_META[d.source].color }))}
@@ -168,7 +177,7 @@ function Dashboard({ o, searched, dismissed, onDismiss, onImport }: DashboardPro
 
       <section className="rise" aria-label="Recently added">
         <div className="section-head">
-          <h2>Recently added</h2>
+          <div><p className="eyebrow">FRESHLY FILED</p><h2>Recently added</h2></div>
           <Link to="/library" className="link">See all</Link>
         </div>
         <ul className="list">
