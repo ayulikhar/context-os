@@ -132,13 +132,13 @@ function Dashboard({ o, searched, dismissed, onDismiss, onImport }: DashboardPro
 
   return (
     <>
-      <section className="dashboard-intro rise">
+      <section className="dashboard-intro dashboard-cover rise">
         <div>
-          <p className="eyebrow">THE COLLECTION</p>
-          <h2>Your knowledge, <em>in context.</em></h2>
-          <p className="dashboard-caption">A living index of the ideas, conversations and details worth keeping.</p>
+          <p className="eyebrow">A PERSONAL KNOWLEDGE SYSTEM <span> / 001</span></p>
+          <h2>Everything you know.<br /><em>Nothing lost.</em></h2>
+          <p className="dashboard-caption">Your conversations, ideas and discoveries — gathered into one place, ready to resurface when they matter.</p>
         </div>
-        <span className="archive-mark" aria-hidden="true">C<span>·</span>OS</span>
+        <div className="cover-index" aria-hidden="true"><span className="cover-index-line" /><span className="cover-index-label">FIELD NOTES</span><strong>01</strong><span className="cover-index-foot">MEMORY<br />ARCHIVE</span></div>
       </section>
 
       {!dismissed && (
